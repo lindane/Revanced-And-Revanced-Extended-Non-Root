@@ -133,6 +133,22 @@ dl_gl() {
 
 #################################################
 
+# Resolve patch directory path by key:
+# Usage: patch_dir_path <key>
+# Echoes "src/patches/<key>" if the directory exists, otherwise logs an error.
+patch_dir_path() {
+	local key=$1
+	local dir="src/patches/${key}"
+	if [[ -d "$dir" ]]; then
+		echo "$dir"
+	else
+		red_log "[-] Patch directory not found: $dir"
+		return 1
+	fi
+}
+
+#################################################
+
 # Get patches list:
 get_patches_key() {
 	excludePatches=""
