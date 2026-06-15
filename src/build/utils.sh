@@ -222,6 +222,19 @@ get_patches_key() {
 
 #################################################
 
+# Resolve options JSON path by name
+options_json_path() {
+	local path="./src/options/$1.json"
+	if [ -f "$path" ]; then
+		echo "$path"
+	else
+		red_log "[-] Options file not found: $path"
+		return 1
+	fi
+}
+
+#################################################
+
 _req() {
     local cookie_args=()
     [[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
