@@ -32,6 +32,21 @@ yellow_log() {
 
 #################################################
 
+# Resolve options JSON path: echo relative path if file exists, otherwise red_log and return 1.
+# Usage: opt_path=$(options_json_path anddea)
+options_json_path() {
+	local name="$1"
+	local path="./src/options/${name}.json"
+	if [[ -f "$path" ]]; then
+		echo "$path"
+	else
+		red_log "[-] Options file not found: $path"
+		return 1
+	fi
+}
+
+#################################################
+
 # Download Github assets requirement:
 dl_gh() {
   if [ $3 == "prerelease" ]; then
